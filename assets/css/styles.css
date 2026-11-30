@@ -3934,7 +3934,14 @@ a.hb4-p:focus-visible{outline:2px solid var(--tint-3);outline-offset:3px}
 
 /* Aviso legal corto al pie de la FAQ (landings de visas, Entreprises y
    Particuliers): letra chica, gris, sin competir con el boton. */
-.disc-legal{margin-top:clamp(1.6rem,3vw,2.2rem);max-width:68ch;font-size:.8rem;line-height:1.55;color:var(--text-3)}
+/* Revision de Tiny (30/11): suelto, chiquito y gris parecia un resto. Ahora
+   es un recuadro con una "i", del ancho de las preguntas. */
+.disc-legal{position:relative;margin-top:clamp(1.6rem,3vw,2.2rem);padding:.95rem 1.2rem .95rem 3rem;
+  border-radius:12px;background:rgba(210,210,255,.28);border:1px solid rgba(32,32,69,.1);
+  font-size:.85rem;line-height:1.55;color:var(--text-2)}
+.disc-legal::before{content:"i";position:absolute;left:1.1rem;top:1rem;display:grid;place-items:center;
+  width:1.2rem;height:1.2rem;border-radius:50%;background:var(--accent);color:#fff;
+  font-family:var(--font-display);font-weight:600;font-size:.72rem;font-style:normal;line-height:1}
 
 /* Nota metodologica del 99 %: asterisco en la etiqueta y la nota al pie de
    las tres cifras (en la columna angosta del celular ocupaba 7 lineas). */
@@ -3948,3 +3955,27 @@ a.hb4-p:focus-visible{outline:2px solid var(--tint-3);outline-offset:3px}
 .kpis + .kpis-note{margin-bottom:clamp(3.6rem,7vw,5.6rem)}
 @media (max-width:1080px){ .kpis + .kpis-note{margin-bottom:2.6rem} }
 @media (max-width:760px){ .kpis + .kpis-note{margin-bottom:2.2rem} }
+
+/* ---------- Revision de Tiny, 30/11/2026 ---------- */
+/* Particuliers, hero en tablet vertical (641-980px): el texto quedaba a la
+   izquierda y el sistema orbital centrado abajo, desparejos. Todo centrado. */
+@media (min-width:641px) and (max-width:980px){
+  .hero-p4{text-align:center}
+  .hero-p4 .hb4-txt{align-items:center}
+  .hero-p4 h1,.hero-p4 .hero-sub{margin-inline:auto}
+  .hero-p4 .hero-ctas{justify-content:center}
+  .hero-p4 .hero-ctas .btn{align-self:center}
+  .hb4-orb{max-width:420px}
+}
+/* Tarjetas de articulos (home y Ressources) en tablet: con el resumen no
+   entraba el texto y se cortaba arriba. Quedan rotulo, titulo y lectura. */
+@media (min-width:601px) and (max-width:1080px){
+  .arts .art .body-2{display:none}
+}
+/* Articulos: el texto ocupaba solo el ancho de la foto (72ch con el margen
+   adentro, unos 620px) y no se alineaba con el titulo. Ahora cabecera y
+   texto comparten una columna de 820px, centrada. */
+.art-page > .wrap,.art-body{max-width:calc(820px + 2 * var(--pad))}
+/* Con la columna mas ancha, las fotos verticales median 1100px de alto:
+   se recortan apaisadas. */
+.art-body > .art-fig img{aspect-ratio:3/2;object-fit:cover;object-position:50% 25%}
