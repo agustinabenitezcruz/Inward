@@ -1,7 +1,15 @@
 # Publica el sitio en O2Switch (www.inwardpro.com) en cada push a main.
 #
-#   1. tools/dist.py arma dist/ (sitio sin comentarios ni herramientas).
-#   2. Se sube por FTPS a la carpeta del sitio. Solo viajan los archivos que
+#   1. build.py regenera /en/ y /es/ desde el frances + content/strings.csv,
+#      y tools/stamp.py actualiza los ?v= del CSS y el JS. Asi un cambio hecho
+#      directo en GitHub (por ejemplo desde Claude) sale tambien en EN y ES
+#      sin tener que correr nada a mano. Lo generado NO se commitea: solo va
+#      al servidor. No se corre extract_strings.py a proposito: un texto
+#      frances nuevo que todavia no esta en strings.csv sale en frances en
+#      EN/ES, en vez de poner toda la pagina en noindex con la franja de
+#      "traduccion en curso". Para traducirlo, agregar la fila al CSV.
+#   2. tools/dist.py arma dist/ (sitio sin comentarios ni herramientas).
+#   3. Se sube por FTPS a la carpeta del sitio. Solo viajan los archivos que
 #      cambiaron (el estado queda en .ftp-deploy-sync-state.json en el server).
 #
 # Lo que esta en el servidor y NO en el repo no se toca nunca: api/config.php
@@ -32,10 +40,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build.py saca el lastmod del sitemap del historial de git
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Generar EN/ES y sellar CSS/JS
+        run: |
+          python3 build.py
+          python3 tools/stamp.py
 
       - name: Armar dist/
         run: python3 tools/dist.py
