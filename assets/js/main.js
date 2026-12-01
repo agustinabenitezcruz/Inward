@@ -1089,6 +1089,14 @@
       if (!grupos.has(t)) grupos.set(t, []);
       grupos.get(t).push(el);
     });
+    /* Reinicio de la animacion (01/12/2026, al pasar a O2Switch). Si el JS
+       llega cuando la animacion con view() ya existe —servidor lejos, el CSS
+       se aplico antes—, Chrome la pasa al reloj con un tiempo negativo de
+       varios segundos y el elemento se queda en blanco todo ese rato. Sacar
+       la animacion y volver a ponerla la crea de nuevo, en pausa y en 0. */
+    revs.forEach(function (el) { el.style.animationName = "none"; });
+    void document.body.offsetWidth;
+    revs.forEach(function (el) { el.style.animationName = ""; });
     var ioRev = new IntersectionObserver(function (entries) {
       var n = 0;
       entries.forEach(function (e) {
