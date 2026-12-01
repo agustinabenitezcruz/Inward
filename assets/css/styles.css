@@ -3979,3 +3979,11 @@ a.hb4-p:focus-visible{outline:2px solid var(--tint-3);outline-offset:3px}
 /* Con la columna mas ancha, las fotos verticales median 1100px de alto:
    se recortan apaisadas. */
 .art-body > .art-fig img{aspect-ratio:3/2;object-fit:cover;object-position:50% 25%}
+
+/* ---------- Home: titular nuevo de la clienta, 01/12/2026 ----------
+   "Votre titre de sejour en France, avec un dossier complet des le premier
+   depot" es mas del doble de largo que "Experts en mobilite internationale":
+   al tamano de antes ocupaba cuatro renglones y tapaba el video. Solo en la
+   home (.hero-p3); las landings siguen con su tamano. */
+.hero-p3 h1{font-size:clamp(2rem,3.7vw,3.5rem)}
+.hero-p3 .hero-sub{max-width:62ch}

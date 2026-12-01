@@ -1067,3 +1067,6 @@ adresse,Adresse : __________________________________,Address: __________________
 e-mail-2,E-mail : ___________________________________,Email: ___________________________________,Correo: ___________________________________
 date,Date : ____________________________________,Date: ____________________________________,Fecha: ____________________________________
 signature-uniquement-en-cas-de-notification,"Signature, uniquement en cas de notification papier :",Signature (only if notified on paper):,Firma (solo en caso de notificación en papel):
+home-h1-titre-de-sejour,"Votre titre de séjour en France,","Your French residence permit,","Su permiso de residencia en Francia,"
+home-h1-dossier-complet,avec un dossier complet dès le premier dépôt,with a complete file from the very first submission,con un expediente completo desde la primera presentación
+home-sous-titre-visa-carte,"Visa, carte de séjour, résidence de 10 ans, naturalisation. Nous préparons votre dossier et le suivons jusqu'à la décision de l'administration.","Visas, residence permits, 10-year residence, naturalisation. We prepare your file and follow it through to the authorities' decision.","Visa, permiso de residencia, residencia de 10 años, naturalización. Preparamos su expediente y le damos seguimiento hasta la decisión de la administración."
