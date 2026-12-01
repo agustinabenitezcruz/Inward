@@ -8,8 +8,9 @@
 # (clave de Google y mails del formulario) y el backup del WordPress viejo.
 #
 # Secrets del repo (Settings > Secrets and variables > Actions):
-#   FTP_SERVER    host FTP de O2Switch (ej. ftp.inwardpro.com)
-#   FTP_USERNAME  cuenta FTP con raiz en la carpeta del sitio
+#   FTP_SERVER    crystal.o2switch.net (NO ftp.inwardpro.com: el certificado
+#                 TLS del FTP es del servidor y fallaria la verificacion)
+#   FTP_USERNAME  deploy@inwardpro.com (raiz en ~/inwardpro.com, la del sitio)
 #   FTP_PASSWORD  su contrasena
 # Mientras no esten cargados, el workflow corre pero no sube nada.
 #
