@@ -1387,4 +1387,29 @@
     });
   })();
 
+  /* ---------- "Volver arriba" sin #top en la URL (01/12/2026) ----------
+     El logo y los enlaces a "#top" de la misma pagina dejaban
+     inwardpro.com/#top en la barra de direcciones, y a la clienta le parecia
+     un error. El href se queda (sin JS sigue funcionando): con JS se sube con
+     scroll y se borra el ancla de la URL. No toca el boton del mega menu que
+     apunta a #top en su propia landing (lleva aria-haspopup: abre el menu). */
+  (function () {
+    function limpia() {
+      if (location.hash === "#top") history.replaceState(null, "", location.pathname + location.search);
+    }
+    limpia();
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href$="#top"]');
+      if (!a || a.hasAttribute("aria-haspopup")) return;
+      var u = new URL(a.href, location.href);
+      if (u.pathname !== location.pathname) return;   // #top de OTRA pagina: navegacion normal
+      e.preventDefault();
+      var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
+      // Sea #top o el ancla de antes (#contact...): arriba no lleva ancla.
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    });
+  })();
+
 })();
