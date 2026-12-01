@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
 # Lo que NO se publica: herramientas, documentos, fuentes y ruido.
-EXCLUIR_DIR = {".git", "dist", "tools", "_fuentes", "__pycache__", ".claude", ".vscode"}
+EXCLUIR_DIR = {".git", ".github", "dist", "tools", "_fuentes", "__pycache__", ".claude", ".vscode"}
 EXCLUIR_ARCH = {"DESIGN.md", "README.md", "build.py", "skills-lock.json", ".gitignore",
                 "strings.csv"}
 # api/config.php SI va a dist/: el servidor lo necesita (destinatario del

@@ -28,6 +28,31 @@
   # nuevo muestra todos los articulos en una sola pagina.
   RewriteRule ^ressources/page/[0-9]+/?$ https://www.inwardpro.com/ressources/ [R=301,L]
 
+  # Resto de paginas y articulos publicados del WordPress (relevados de su
+  # base y de su sitemap el 01/12/2026, dia de la migracion).
+  # Articulos reescritos con URL nueva en /ressources/:
+  RewriteRule ^tout-savoir-sur-la-vtt-visa-vacances-travail/?$ https://www.inwardpro.com/ressources/visa-vacances-travail-france/ [R=301,L]
+  RewriteRule ^visa-passeport-talent/?$ https://www.inwardpro.com/ressources/visa-talent-france-conditions-demarches/ [R=301,L]
+  RewriteRule ^passeport-talent-salarie-qualifie/?$ https://www.inwardpro.com/ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne/ [R=301,L]
+  RewriteRule ^salarie-hautement-qualifie/?$ https://www.inwardpro.com/ressources/passeport-talent-salarie-qualifie-carte-bleue-europeenne/ [R=301,L]
+  # Caso de los trabajadores bolivianos con visa de temporada:
+  RewriteRule ^obtention-des-visas-travaillers-etrangers-inward/?$ https://www.inwardpro.com/visas/saisonnier/ [R=301,L]
+  # Sin equivalente directo: al blog.
+  RewriteRule ^demande-de-complemet/?$ https://www.inwardpro.com/ressources/ [R=301,L]
+  # Contacto y pedidos de presupuesto: al formulario de la home.
+  RewriteRule ^(contact|contact-in-pro|devis|devis-inward)/?$ https://www.inwardpro.com/#contact [R=301,L,NE]
+  # "Nos services" (Eureka y Serenite): landing de empresas.
+  RewriteRule ^services/?$ https://www.inwardpro.com/entreprises/ [R=301,L]
+  # Copias de la home del sitio viejo.
+  RewriteRule ^inward-en/?$ https://www.inwardpro.com/en/ [R=301,L]
+  RewriteRule ^(inward-in-pro|inward-uk-ltd|study-in-france|inward-old)/?$ https://www.inwardpro.com/ [R=301,L]
+  RewriteRule ^politique/?$ https://www.inwardpro.com/confidentialite/ [R=301,L]
+  # Archivos del blog de WordPress (categorias, etiquetas, autor, feed).
+  RewriteRule ^(category|tag|author)/ https://www.inwardpro.com/ressources/ [R=301,L]
+  RewriteRule ^feed/?$ https://www.inwardpro.com/ressources/ [R=301,L]
+  # Sitemaps de Yoast: al sitemap nuevo.
+  RewriteRule ^(sitemap_index|post-sitemap|page-sitemap|category-sitemap|post_tag-sitemap|author-sitemap)\.xml$ https://www.inwardpro.com/sitemap.xml [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^inwardpro\.com$ [NC,OR]
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://www.inwardpro.com/$1 [R=301,L]
